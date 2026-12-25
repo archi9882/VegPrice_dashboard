@@ -1,0 +1,12 @@
+{
+ "alert": "15",
+ "crop": "",
+ "view": "price",
+ "span": "all",
+ "scale": "log",
+ "pen": "3",
+ "model": "avg",
+ "h": "8",
+ "other": "",
+ "bt": ""
+}

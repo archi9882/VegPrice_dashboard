@@ -1,0 +1,394 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root{--dash-gutter:0}
+.vg{--bg:var(--color-bg);--card:var(--color-panel);--ink:var(--color-fg);--mut:var(--color-fg-muted);--ln:var(--color-border-line);--ac:var(--color-fg);--on:var(--color-bg);--r:var(--cds-radius);--hov:color-mix(in srgb,var(--color-fg) 10%,transparent);
+ container-type:inline-size;background:var(--bg);color:var(--ink);min-height:100vh;font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);line-height:1.5;font-variant-numeric:tabular-nums}
+@supports(color:lch(from red l c h)){.vg{--on:lch(from var(--ac) calc((55 - l)*1000) 0 0)}}
+.vg *{box-sizing:border-box;min-width:0}
+.vg [hidden]{display:none!important}
+.vg button,.vg select,.vg input{font:inherit;color:inherit}
+.vg button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+.vg :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.vg h1,.vg h2,.vg h3,.vg p{margin:0}
+.vg h1{font-size:var(--cds-font-size-title);line-height:1.3;font-weight:500}
+.vg h2{font-size:calc(var(--cds-font-size-title)*.8);line-height:1.3;font-weight:500}
+.vg h3{font-size:var(--cds-font-size-heading);font-weight:500}
+.vg-mut{color:var(--mut);font-size:var(--cds-font-size-caption)}
+.vg-main{padding:24px;max-width:1480px;margin:0 auto}
+.vg-bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:24px}
+.vg-ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.vg-sel{display:flex;align-items:center;gap:8px;font-size:14px}
+.vg-sel select,.vg-search{min-height:40px;border:1px solid var(--mut);border-radius:20px;background-color:var(--bg);padding:0 16px}
+.vg-sel select{padding-inline-end:32px}
+.vg-search{width:min(100%,240px);margin-block:4px;font-size:16px!important;min-height:48px!important;border-radius:24px!important}
+.vg-pane{background:var(--card);border-radius:var(--r);padding:20px}
+.vg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--ln);margin:20px 0 28px}
+.vg-kpi{padding:16px 20px;border-inline-start:1px solid var(--ln)}
+.vg-kpi:first-child{border:0;padding-inline-start:0}
+.vg-kpi b{display:block;font-size:32px;line-height:1.25;font-weight:400}
+.vg-lead{font-size:var(--cds-font-size-title);line-height:1.4;max-width:34em;font-weight:400}
+.vg-lead b{font-weight:600}
+.vg-head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.vg-feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.vg .vg-card{display:block;background:var(--card);border-radius:var(--r);padding:16px;border:1px solid transparent}
+.vg-card:hover{border-color:var(--ink)}
+.vg .vg-card.hot{background:var(--ac);color:var(--on)}
+.vg-card.hot .vg-mut{color:inherit;opacity:.75}
+.vg-card strong{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vg-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vg-big{font-size:var(--cds-font-size-title);line-height:1.4}
+.vg-card svg{display:block;width:100%;height:44px;margin-top:8px}
+.vg-ld{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.vg-det{position:sticky;top:24px}
+.vg .vg-card[aria-current=true]{outline:2px solid var(--ink);outline-offset:2px}
+.vg-stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:12px 0 20px}
+.vg-stats b{display:block;font-size:24px;font-weight:400;line-height:1.3}
+.vg-stats .xl{font-size:44px;line-height:1.1}
+.vg-stats>div{align-self:end}
+.vg-chart{position:relative;margin-top:8px}
+.vg-chart svg{display:block;width:100%;touch-action:pan-y}
+.vg-chart text{fill:var(--mut);font-size:12px}
+.vg-tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.vg-foot{margin-top:32px;padding-top:16px;border-top:1px solid var(--ln)}
+.vg-foot summary{cursor:pointer;min-height:44px;font-weight:500}
+.vg-foot p{max-width:46em;margin-bottom:8px}
+.vg-back{display:none}
+
+.vg .vg-search{width:100%;max-width:none;margin:0;display:block}
+.vg-find{position:relative;flex:1 1 300px;max-width:560px}
+.vg-hits{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:5;background:var(--card);border-radius:var(--r);box-shadow:0 0 0 1px var(--ln),0 12px 32px color-mix(in srgb,var(--ink) 18%,transparent);max-height:min(60vh,460px);overflow:auto;padding:6px}
+.vg-hits:empty{display:none}
+.vg .vg-hit{display:flex;width:100%;min-height:48px;align-items:center;justify-content:space-between;gap:12px;padding:6px 12px;border-radius:calc(var(--r) - 4px)}
+.vg-hit:hover,.vg-hit:focus{background:var(--hov)}
+.vg-hit>span:last-child{white-space:nowrap}
+.vg-hits p{padding:12px}
+.vg-tabs{display:flex;gap:4px;border:1px solid var(--mut);border-radius:24px;padding:3px}
+.vg .vg-tabs button{min-height:40px;padding:0 18px;border-radius:20px;white-space:nowrap}
+.vg .vg-tabs button[aria-pressed=true]{background:var(--ac);color:var(--on)}
+.vg .vg-btn{min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:22px}
+.vg-btn:hover{background:var(--hov)}.vg .vg-btn:disabled{opacity:.5;cursor:default}
+.vg-xp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.vg-xp>*{grid-column:1/-1}.vg-xp>.half{grid-column:auto}
+.vg-xp .vg-sel select{min-height:44px;max-width:60vw}
+.vg-note{max-width:46em;margin-top:4px!important}
+.vg-tw{overflow-x:auto;margin-top:12px}
+.vg table{border-collapse:collapse;width:100%;font-size:14px}
+.vg th,.vg td{padding:9px 16px 9px 0;text-align:end;border-bottom:1px solid var(--ln);white-space:nowrap}
+.vg th{color:var(--mut);font-weight:400}
+.vg th:first-child,.vg td:first-child,.vg .l{text-align:start}
+.vg td.w{white-space:normal;min-width:10em}
+.vg tr.best td{font-weight:600}
+.vg-key{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px;font-size:13px;color:var(--mut)}
+.vg-key i{display:inline-block;width:18px;margin-inline-end:6px;vertical-align:middle;border-top:2px solid var(--ac)}
+.vg-key .k-raw{border-top:1px solid var(--mut)}.vg-key .k-seg{border-top:2px dashed var(--ink)}
+.vg-key .k-dot{width:9px;height:9px;border:2px solid var(--ink);border-radius:50%}
+.vg-key .k-b80{height:10px;border:0;background:color-mix(in srgb,var(--ac) 30%,transparent)}.vg-key .k-b95{height:10px;border:0;background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.vg-xp details summary{cursor:pointer;min-height:44px;padding-top:12px}
+@container (max-width:900px){.vg-xp>.half{grid-column:1/-1}.vg-find{order:3;flex-basis:100%;max-width:none}.vg-xp{gap:16px}}
+@container (max-width:900px){
+ .vg-ld{grid-template-columns:minmax(0,1fr)}
+.vg-view:has(.vg-ld.open)>.vg-sum{display:none}
+ .vg-det{position:static}.vg-ld>.vg-det{display:none}.vg-ld.open>.vg-det{display:block}.vg-ld.open>.vg-lst{display:none}
+ .vg .vg-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;text-decoration:underline;text-underline-offset:4px}
+}
+@container (max-width:640px){
+ .vg-main{padding:16px}
+ .vg h1,.vg-lead{font-size:calc(var(--cds-font-size-title)*.82)}
+ .vg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vg-kpi{padding:12px 0 12px 16px}.vg-kpi:nth-child(odd){border:0;padding-inline-start:0}
+ .vg-kpi:nth-child(n+3){border-top:1px solid var(--ln)}
+ .vg-kpi b{font-size:26px}
+ .vg-feed{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .vg-sel select{min-height:44px}
+ .vg-pane{padding:16px}
+}
+@media print{.vg-ctl,.vg-find,.vg-tabs,.vg-btn{display:none}.vg-main{padding:0}}
+</style>
+<div class="vg">
+<main class="vg-main">
+ <header class="vg-bar">
+  <div><h1 id="page-title">全台菜價監控</h1>
+   <p class="vg-mut">資料到 <span data-draw="date" data-source="summary" data-field="date" data-row="0">—</span>，全台批發均價，單位為元/公斤</p></div>
+  <div class="vg-find" id="search"><input class="vg-search" id="q" type="search" placeholder="搜尋蔬菜，例如高麗菜、空心菜" aria-label="搜尋蔬菜" autocomplete="off" enterkeyhint="search"><div class="vg-hits" data-draw="hits" data-source="crops"></div></div>
+  <div class="vg-tabs" id="views"><button id="tab-price" data-view="price" aria-pressed="true">行情</button><button id="tab-expert" data-view="expert" aria-pressed="false">統計專家</button></div>
+ </header>
+
+ <div class="vg-view" data-view="price">
+ <section class="vg-sum" id="overview">
+  <p class="vg-lead"><b data-draw="top" data-source="summary" data-field="top" data-row="0">—</b>的價格偏離最大，目前每公斤 <b data-draw="topPrice" data-source="summary" data-field="topPrice" data-row="0">—</b> 元，與前 7 個交易日均價相差 <b data-draw="topDev" data-source="summary" data-field="topDev" data-row="0">—</b>。</p>
+  <div class="vg-kpis">
+   <div class="vg-kpi" id="kpi-alert"><b data-draw="kAlert" data-source="summary" data-field="alerts" data-row="0">—</b><span class="vg-mut">項超過警示門檻</span></div>
+   <div class="vg-kpi" id="kpi-up"><b data-draw="kUp" data-source="summary" data-field="up" data-row="0">—</b><span class="vg-mut">項高於 7 日均價</span></div>
+   <div class="vg-kpi" id="kpi-down"><b data-draw="kDown" data-source="summary" data-field="down" data-row="0">—</b><span class="vg-mut">項低於 7 日均價</span></div>
+   <div class="vg-kpi" id="kpi-vol"><b data-draw="kVol" data-source="summary" data-field="tons" data-row="0">—</b><span class="vg-mut">公噸總交易量</span></div>
+  </div>
+ </section>
+
+ <section class="vg-ld" id="crops">
+   <div class="vg-lst" id="crop-list">
+    <div class="vg-head"><h2>各品項行情</h2><label class="vg-sel">警示門檻
+     <select class="dash-select" id="alert"><option value="10">±10%</option><option value="15" selected>±15%</option><option value="20">±20%</option><option value="30">±30%</option></select></label></div>
+    <p class="vg-mut" style="margin-bottom:12px">列出近期交易量最大的 40 種，其他蔬菜請用上方搜尋。底色填滿的品項超過警示門檻，依偏離 7 日均價的幅度排列</p>
+    <div class="vg-feed" id="feed" data-draw="feed" data-source="crops daily"></div>
+   </div>
+   <article class="vg-det vg-pane" id="crop-detail">
+    <button class="vg-back" id="back">返回全部品項</button>
+    <h2 data-draw="dName">—</h2>
+    <div class="vg-stats" data-draw="dStats" data-source="crops"></div>
+    <div id="trend"><h3>均價走勢</h3><p class="vg-mut">線為全台交易量加權均價，單位為元/公斤</p>
+     <div class="vg-chart" style="min-height:280px" data-draw="trend" data-source="daily"></div></div>
+    <div id="volume" style="margin-top:20px"><h3>交易量（公噸）</h3>
+     <div class="vg-chart" style="min-height:110px" data-draw="volume" data-source="daily"></div></div>
+    <button class="vg-btn vg-toexpert" style="margin-top:20px">看這個品項的統計分析</button>
+   </article>
+ </section>
+ </div>
+
+ <div class="vg-view" data-view="expert" hidden>
+ <section class="vg-xp" id="expert">
+  <div id="xp-head">
+   <div class="vg-head"><h2 data-draw="xName">—</h2><div class="vg-ctl">
+    <label class="vg-sel">期間<select class="dash-select" data-param="span"><option value="all" selected>2021 年 9 月起</option><option value="208">近 4 年</option><option value="156">近 3 年</option></select></label>
+    <label class="vg-sel">尺度<select class="dash-select" data-param="scale"><option value="log" selected>對數價格</option><option value="raw">原始價格</option></select></label></div></div>
+   <p class="vg-mut vg-note">以每週加權均價分析。換品項請用上方搜尋。</p>
+   <div class="vg-stats" data-draw="xStats" data-source="diag"></div>
+  </div>
+
+  <article class="vg-pane" id="stl"><div class="vg-head"><h3>趨勢、季節與異常</h3><label class="vg-sel">轉折點靈敏度<select class="dash-select" data-param="pen"><option value="2">高</option><option value="3" selected>中</option><option value="5">低</option></select></label></div>
+   <p class="vg-mut vg-note">用 STL 把價格拆成長期趨勢、每年重複的季節起伏和剩下的殘差。殘差的穩健 z 分數超過 3 就標為異常，轉折點以 PELT 偵測去除季節後的水準變化。</p>
+   <div class="vg-key"><span><i class="k-raw"></i>實際價格</span><span><i></i>長期趨勢</span><span><i class="k-seg"></i>轉折點之間的平均水準</span><span><i class="k-dot"></i>異常週</span></div>
+   <div class="vg-chart" style="min-height:460px" data-draw="xStl" data-source="decomp"></div>
+   <details id="anomaly-list"><summary>異常週清單</summary><div class="vg-tw" data-draw="xAnom"></div></details>
+  </article>
+
+  <article class="vg-pane" id="tests"><h3>定態與自相關檢定</h3>
+   <p class="vg-mut vg-note">ADF 的虛無假設是有單根，KPSS 的虛無假設是定態，兩者互相對照。KPSS 的 p 值只查得到 0.01 到 0.10。</p>
+   <div class="vg-tw" data-draw="xTests"></div></article>
+
+  <article class="vg-pane half" id="acf"><h3>自相關 ACF</h3><p class="vg-mut">橫軸為落後週數，虛線為 95% 界限</p><div class="vg-chart" style="min-height:200px" data-draw="xAcf" data-source="corr"></div></article>
+  <article class="vg-pane half" id="pacf"><h3>偏自相關 PACF</h3><p class="vg-mut">橫軸為落後週數，虛線為 95% 界限</p><div class="vg-chart" style="min-height:200px" data-draw="xPacf" data-source="corr"></div></article>
+
+  <article class="vg-pane" id="forecast"><div class="vg-head"><h3>價格預測</h3><div class="vg-ctl">
+    <label class="vg-sel">模型<select class="dash-select" data-param="model"><option value="avg" selected>平均模型</option><option value="stl">STL＋ARIMA</option><option value="arima">ARIMA</option><option value="ets">阻尼 ETS</option><option value="snaive">季節單純</option><option value="naive">單純預測</option></select></label>
+    <label class="vg-sel">預測長度<select class="dash-select" data-param="h"><option value="4">4 週</option><option value="8" selected>8 週</option><option value="13">13 週</option><option value="26">26 週</option></select></label></div></div>
+   <p class="vg-mut vg-note"><span data-draw="xModel" data-source="fitinfo">—</span></p>
+   <p class="vg-mut vg-note">平均模型把 ARIMA 和 STL＋ARIMA 的預測各取一半。用 245 種蔬菜回測未來 8 週，誤差比單用 STL＋ARIMA 小 4% 到 7%。80% 區間在回測中實際涵蓋 72% 到 77%，請當作略窄的估計。</p>
+   <div class="vg-key"><span><i class="k-raw"></i>實際價格</span><span><i></i>預測</span><span><i class="k-b80"></i>80% 區間</span><span><i class="k-b95"></i>95% 區間</span></div>
+   <div class="vg-chart" style="min-height:300px" data-draw="xFc" data-source="forecast series"></div>
+   <details id="forecast-table"><summary>每週預測值</summary><div class="vg-tw" data-draw="xFcT"></div></details>
+   <h3 style="margin-top:20px">模型回測比較</h3>
+   <p class="vg-mut vg-note">在最近 52 週裡每 4 週重新預測一次，只用當時已知的資料，再跟實際價格比。MASE 是把誤差除以過去每週價格的平均變動，越小越好。</p>
+   <div style="margin-top:12px"><button class="vg-btn" id="run-bt">執行回測</button></div>
+   <div class="vg-tw" data-draw="xBt"></div>
+  </article>
+
+  <article class="vg-pane" id="cross"><div class="vg-head"><h3>領先與落後關係</h3><label class="vg-sel">比較對象<select class="dash-select" data-param="other" data-draw="xOther" data-source="crops" aria-label="比較對象"></select></label></div>
+   <p class="vg-mut vg-note">預白化後的交叉相關，用每週變動計算。正的週數代表比較對象先變動，這個品項之後才跟著變；虛線為 95% 界限。相關不代表因果。</p>
+   <p class="vg-note" data-draw="xCcfRead" data-source="cross">—</p>
+   <div class="vg-chart" style="min-height:220px" data-draw="xCcf" data-source="cross"></div></article>
+ </section>
+ </div>
+
+ <details class="vg-foot" id="method"><summary>計算方式與資料格式</summary>
+  <p>均價以交易量加權。7 日均價取最新交易日之前的 7 個交易日，不含當日。偏離幅度為最新均價與 7 日均價的差距百分比。</p>
+  <p>多數市場休市的日子，少數市場的價格會讓全台均價失真，所以總交易量不到平日中位數一半的日子不列入。</p>
+  <p>行情由公開專案 veggie-price-tw 整理，原始資料是農業部的農產品交易行情。</p>
+  <p>統計分析使用週一到週日的完整週，缺少的週以內插補上，至少需要 104 週且缺漏不超過一成。預測只根據過去的價格，不知道颱風、節慶或政策，請當作參考。對數尺度的預測值換回元後是中位數。</p>
+ </details>
+</main></div>
+<script src="stats.js"></script>
+<script>
+{
+const pct=v=>v==null?'—':(v>0?'▲ ':v<0?'▼ ':'')+Math.abs(v).toFixed(1)+'%', f1=v=>v==null?'—':d3.format(',.1f')(v), f0=d3.format(',.0f');
+const md=s=>+s.slice(5,7)+'/'+ +s.slice(8), enc=encodeURIComponent, each=(q,f)=>document.querySelectorAll(q).forEach(f);
+
+dash.calc('clean',{title:'全台行情（排除休市日）',description:'民國日期轉西元，並排除總交易量不到平日中位數一半的日子',inputs:['national'],fn:(national)=>{
+  const rows=(national||[]).map(r=>{const p=String(r['交易日期']).split('.');return {date:`${Number(p[0])+1911}-${p[1]}-${p[2]}`,crop:r['作物名稱'],avg:Number(r['平均價']),vol:Number(r['交易量'])};}).filter(r=>r.avg>0&&r.vol>0);
+  const t=new Map();for(const r of rows)t.set(r.date,(t.get(r.date)||0)+r.vol);
+  const v=[...t.values()].sort((a,b)=>a-b),mid=v[Math.floor(v.length/2)]||0;
+  return rows.filter(r=>t.get(r.date)>=mid/2);}});
+dash.calc('daily',{title:'每日全台均價',description:'每品項每日的均價（元/公斤）與交易量（公噸）',inputs:['clean'],fn:(clean)=>(clean||[]).map(r=>({crop:r.crop,date:r.date,price:Math.round(r.avg*10)/10,tons:Math.round(r.vol/100)/10})).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0)});
+dash.calc('crops',{title:'各品項最新行情',description:'最新交易日均價，與前一交易日及前 7 個交易日均價比較。main 為近 28 個交易日交易量最大的 40 種',inputs:['daily'],fn:(daily)=>{
+  const by=new Map(),last=(daily||[]).reduce((a,r)=>r.date>a?r.date:a,''),r1=x=>Math.round(x*10)/10;
+  for(const r of daily||[]) by.has(r.crop)?by.get(r.crop).push(r):by.set(r.crop,[r]);
+  const ds=[...new Set((daily||[]).map(r=>r.date))].sort(),from=ds[Math.max(0,ds.length-28)];
+  const all=[...by.values()].map(s=>{const tot=s.filter(r=>r.date>=from).reduce((a,r)=>a+r.tons,0),n=s[s.length-1],p=s[s.length-2],w=s.slice(-8,-1),base=w.length?w.reduce((a,r)=>a+r.price,0)/w.length:null;
+    return {crop:n.crop,price:n.price,chg:p?r1((n.price/p.price-1)*100):null,base:base&&r1(base),dev:base?r1((n.price/base-1)*100):null,tons:n.tons,date:n.date,total:Math.round(tot)};
+  }).sort((a,b)=>b.total-a.total);
+  let k=0;for(const r of all)r.main=r.date===last&&k<40&&!!++k;
+  return all.sort((a,b)=>Math.abs(b.dev??0)-Math.abs(a.dev??0));}});
+dash.calc('summary',{title:'今日摘要',description:'交易量最大的 40 種蔬菜中，超過門檻的品項數、漲跌項數、總交易量與偏離最大的品項',inputs:['crops','daily'],fn:(crops,daily)=>{
+  const t=Number(dash.params().alert)||15,c=(crops||[]).filter(r=>r.main),x=c[0]||{};
+  return [{date:(daily||[]).length?daily[daily.length-1].date:null,alerts:c.filter(r=>Math.abs(r.dev)>=t).length,up:c.filter(r=>r.dev>0).length,down:c.filter(r=>r.dev<0).length,tons:Math.round(c.reduce((a,r)=>a+r.tons,0)),top:x.crop,topPrice:x.price,topDev:x.dev}];}});
+
+dash.calc('series',{title:'每週價格序列',description:'所選品項的每週加權均價；y 為分析用的尺度，缺漏週以內插補上',inputs:['history','crops'],fn:(history,crops)=>{
+  const P=dash.params(),pick=(crops||[]).find(c=>c.crop===P.crop)||(crops||[]).find(c=>c.main),h=pick&&(history||[]).find(r=>r['作物名稱']===pick.crop);if(!h)return [];
+  const num=s=>String(s).split(',').map(v=>v===''?null:Number(v)),p=num(h['每週均價']),t=num(h['每週公噸']),t0=Date.parse(h['起始週']+'T00:00:00Z');
+  const from=P.span==='all'?0:Math.max(0,p.length-Number(P.span)),raw=p.slice(from),log=P.scale!=='raw',f=TS.fill(raw.map(v=>v==null?null:log?Math.log(v):v));
+  return f.y.map((y,i)=>{const k=from+f.start+i;return {crop:pick.crop,week:new Date(t0+k*7*864e5).toISOString().slice(0,10),price:p[k],tons:t[k]??0,y};});}});
+dash.calc('decomp',{title:'STL 分解、異常與轉折點',description:'週期 52 週的穩健 STL；z 為殘差的穩健 z 分數；level 為 PELT 分段平均',inputs:['series'],fn:(series)=>{
+  const s=series||[],miss=s.filter(r=>r.price==null).length;if(s.length<104||miss>s.length*.1)return [];
+  const P=dash.params(),un=P.scale==='raw'?v=>v:Math.exp,y=s.map(r=>r.y),d=TS.stl(y,52),z=TS.robustZ(d.resid),seg=TS.pelt(y.map((v,i)=>v-d.seasonal[i]),Number(P.pen)||3);
+  return s.map((r,i)=>{const k=seg.findIndex(g=>i<g.to);return {week:r.week,price:r.price,trend:un(d.trend[i]),seasonal:d.seasonal[i],resid:d.resid[i],expected:un(d.trend[i]+d.seasonal[i]),z:z[i],level:un(seg[k].mean),seg:k,Ft:d.strengthTrend,Fs:d.strengthSeasonal};});}});
+dash.calc('diag',{title:'序列摘要',description:'樣本週數、趨勢與季節強度（0 到 1）、季節高低點月份、異常週數與轉折點數',inputs:['series','decomp'],fn:(series,decomp)=>{
+  const s=series||[],d=decomp||[],r2=x=>Math.round(x*100)/100,o={crop:s[0]?.crop,weeks:s.length,missing:s.filter(r=>r.price==null).length};if(!d.length)return [o];
+  const yr=d.slice(-52),hi=yr.reduce((a,r)=>r.seasonal>a.seasonal?r:a),lo=yr.reduce((a,r)=>r.seasonal<a.seasonal?r:a);
+  return [{...o,Ft:r2(d[0].Ft),Fs:r2(d[0].Fs),high:Number(hi.week.slice(5,7)),low:Number(lo.week.slice(5,7)),anomalies:d.filter(r=>Math.abs(r.z)>3&&r.price!=null).length,breaks:d[d.length-1].seg}];}});
+dash.calc('tests',{title:'定態與白噪音檢定',description:'ADF（AIC 選落後期）、KPSS（自動帶寬）、Ljung–Box（13 期）',inputs:['series','decomp'],fn:(series,decomp)=>{
+  if(!(decomp||[]).length)return [];const y=series.map(r=>r.y),r3=x=>Math.round(x*1000)/1000,out=[];
+  for(const [name,x] of [['水準值',y],['一階差分',TS.diff(y)]]){const a=TS.adf(x),k=TS.kpss(x),l=TS.ljungBox(x,13);
+    out.push({test:'ADF・'+name,stat:r3(a.stat),p:r3(a.p),lags:a.lags,read:a.p<.05?'拒絕單根，傾向定態':'無法拒絕單根，可能非定態'});
+    out.push({test:'KPSS・'+name,stat:r3(k.stat),p:r3(k.p),lags:k.lags,read:k.p<.05?'拒絕定態，可能需要差分':'無法拒絕定態'});
+    out.push({test:'Ljung–Box・'+name,stat:r3(l.q),p:r3(l.p),lags:13,read:l.p<.05?'有自相關，過去的價格含有資訊':'看不出自相關，接近白噪音'});}
+  return out;}});
+dash.calc('corr',{title:'自相關與偏自相關',description:'所選尺度水準值的 ACF 與 PACF，落後 1 到 60 週；band 為 1.96/√n',inputs:['series','decomp'],fn:(series,decomp)=>{
+  if(!(decomp||[]).length)return [];const y=series.map(r=>r.y),L=Math.min(60,Math.floor(y.length/2)-1),a=TS.acf(y,L),p=TS.pacf(y,L),band=1.96/Math.sqrt(y.length);
+  return a.map((v,k)=>({lag:k,acf:v,pacf:p[k],band})).slice(1);}});
+dash.calc('forecast',{title:'價格預測',description:'所選模型的點預測與 80%、95% 區間，已換回元/公斤',inputs:['series','decomp'],fn:(series,decomp)=>{
+  if(!(decomp||[]).length)return [];const P=dash.params(),h=Number(P.h)||8,log=P.scale!=='raw',un=v=>Math.round((log?Math.exp(v):Math.max(0,v))*100)/100,f=TS.forecast(series.map(r=>r.y),h,P.model||'avg'),t0=Date.parse(series[series.length-1].week+'T00:00:00Z');
+  const lb=f.resid&&TS.ljungBox(f.resid,13,f.k).p;
+  return f.mean.map((m,i)=>{const e=Math.sqrt(f.var[i]);return {week:new Date(t0+(i+1)*7*864e5).toISOString().slice(0,10),mean:un(m),lo80:un(m-1.2816*e),hi80:un(m+1.2816*e),lo95:un(m-1.96*e),hi95:un(m+1.96*e),label:f.label,lb};});}});
+dash.calc('fitinfo',{title:'模型摘要',description:'模型設定、殘差檢定與最後一週的預測',inputs:['forecast'],fn:(forecast)=>{const f=forecast||[],x=f[f.length-1];return x?[{week:x.week,mean:x.mean,lo80:x.lo80,hi80:x.hi80,label:x.label,lb:x.lb==null?null:Math.round(x.lb*1000)/1000}]:[];}});
+dash.calc('backtest',{title:'模型回測',description:'最近 52 週滾動原點回測，誤差以元/公斤計；coverage 為 80% 區間實際涵蓋率',inputs:['series','decomp'],fn:(series,decomp)=>{
+  const P=dash.params(),s=series||[];if(!(decomp||[]).length||P.bt!==[s[0].crop,P.span,P.scale,P.h].join('|'))return [];
+  const r=TS.backtest(s.map(v=>v.y),Number(P.h)||8,52,P.scale==='raw'?v=>v:Math.exp),r2=x=>Math.round(x*100)/100;
+  return (r||[]).map(m=>({model:TS.MODELS[m.model],mae:r2(m.mae),mape:r2(m.mape),mase:r2(m.mase),coverage:Math.round(m.cover)}));}});
+dash.calc('cross',{title:'預白化交叉相關',description:'比較對象（本品項交易量或另一品項均價）與所選品項均價的每週變動，正落後期表示比較對象領先',inputs:['series','decomp','history'],fn:(series,decomp,history)=>{
+  if(!(decomp||[]).length)return [];const P=dash.params(),log=P.scale!=='raw',tr=v=>v>0?(log?Math.log(v):v):null;let x;
+  if(!P.other)x=series.map(r=>tr(r.tons));else{const h=(history||[]).find(r=>r['作物名稱']===P.other);if(!h)return [];const t0=Date.parse(h['起始週']+'T00:00:00Z'),v=h['每週均價'].split(',');x=series.map(r=>tr(Number(v[Math.round((Date.parse(r.week+'T00:00:00Z')-t0)/6048e5)]||0)));}
+  const f=TS.fill(x);if(f.y.length<104||f.filled>f.y.length*.1)return [];const y=series.slice(f.start,f.start+f.y.length).map(r=>r.y),c=TS.ccf(TS.diff(f.y),TS.diff(y),12),band=1.96/Math.sqrt(c.n);
+  return c.rows.map(r=>({lag:r.lag,r:Math.round(r.r*1000)/1000,band}));}});
+
+const ok=id=>{const g=dash.data(id);return g.status==='ok'&&g.data?g.data:null};
+const msg=(el,id)=>{const s=dash.data(id).status;el.replaceChildren();d3.select(el).append('p').attr('class','vg-mut').text(s==='loading'?'載入中':s==='error'?'資料載入失敗':'這個條件下沒有資料')};
+const one=(n,k,f)=>dash.draw(n,el=>{const s=ok('summary');el.textContent=s&&s[0]&&s[0][k]!=null?f(s[0][k]):'—'});
+one('date','date',v=>v);one('top','top',v=>v);one('topPrice','topPrice',f1);one('topDev','topDev',pct);
+one('kAlert','alerts',f0);one('kUp','up',f0);one('kDown','down',f0);one('kVol','tons',f0);
+
+let q='',busy=false;
+const cur=()=>{const c=ok('crops')||[];return c.find(r=>r.crop===dash.params().crop)||c.find(r=>r.main)};
+const ALIAS=[['高麗菜','甘藍-'],['高麗菜芽','甘藍-甘藍芽'],['紫高麗菜','甘藍-紫色'],['大白菜 白菜','包心白'],['空心菜','蕹菜'],['地瓜葉 番薯葉','甘薯葉'],['地瓜 番薯','甘薯-'],['A菜','萵苣菜-本島尖葉'],['大陸妹','萵苣菜-廣東菜'],['美生菜 結球萵苣','萵苣菜-結球萵'],['蘿蔓','萵苣菜-蘿美'],['生菜','萵苣菜'],['白花椰菜 花菜','花椰菜'],['綠花椰菜 青花菜 西蘭花','青花苔'],['白蘿蔔 菜頭','蘿蔔-'],['紅蘿蔔','胡蘿蔔'],['小黃瓜','花胡瓜'],['大黃瓜 刺瓜','胡瓜-'],['四季豆','敏豆'],['青椒 彩椒','甜椒'],['蕃茄 西紅柿','番茄'],['大頭菜','球莖甘藍'],['菜瓜','絲瓜'],['瓠瓜 蒲瓜 瓠仔','扁蒲'],['佛手瓜','隼人瓜'],['龍鬚菜','隼人瓜-瓜苗'],['豆芽菜','芽菜類'],['芋頭','芋-'],['青江菜','青江白菜'],['刈菜 長年菜','芥菜'],['蔥','青蔥'],['香菜','芫荽'],['青蒜 蒜苗','大蒜-軟梗'],['青蒜 蒜苗','大蒜-硬梗'],['生薑','薑-'],['山藥 淮山','薯蕷'],['木薯','薯蕷-樹薯'],['洋芋','馬鈴薯'],['土豆','落花生'],['蘑菇','洋菇'],['紅菜','紅鳳菜'],['龍葵 烏甜仔菜','黑甜仔菜'],['洋香菜 荷蘭芹','巴西利'],['荷蘭豆','豌豆-'],['甜豆','豌豆-甜豌豆'],['栗子南瓜','南瓜-栗子'],['涼薯 刈薯','豆薯'],['川七','藤川七'],['長豆 豇豆','菜豆'],['蝦夷蔥 紅蔥頭 油蔥','青蔥-紅蔥頭'],['大蔥','青蔥-大蔥']].map(([a,p])=>[a.toUpperCase().split(' '),p]);
+const find=()=>{const k=q.trim().toUpperCase().replace(/台/g,'臺').replace(/[\s-]/g,'');if(!k)return [];
+  return (ok('crops')||[]).map(c=>{const n=c.crop.toUpperCase().replace(/[\s-]/g,'');let s=n.startsWith(k)?3:n.includes(k)?1:0,also='';
+    for(const [as,p] of ALIAS)if(c.crop.startsWith(p))for(const a of as)if(a.includes(k)){const v=a===k?4:2;if(v>s||(v===s&&!also)){s=v;also=a}else if(!also&&s)also=a}
+    return {...c,s,also};}).filter(c=>c.s).sort((a,b)=>b.s-a.s||b.total-a.total)};
+const pick=c=>{q='';each('#q',i=>{i.value='';i.blur()});dash.draw('hits');if(dash.params().view==='expert')dash.setParams({crop:c});else open(c)};
+dash.draw('hits',el=>{el.replaceChildren();if(!q.trim())return;const r=find();if(!r.length){d3.select(el).append('p').attr('class','vg-mut').text('找不到這種蔬菜，換個名稱試試');return}
+  d3.select(el).selectAll('button').data(r.slice(0,20)).join('button').attr('class','vg-hit').on('click',(e,d)=>pick(d.crop)).each(function(d){const s=d3.select(this),l=s.append('span');l.append('span').text(d.crop);if(d.also)l.append('span').attr('class','vg-mut').text('　'+d.also);
+    const v=s.append('span'),w='crop='+enc(d.crop);val(v,'crops','price',w,f1(d.price));v.append('span').attr('class','vg-mut').text(' 元　');val(v,'crops','dev',w,pct(d.dev),'vg-mut');});
+  if(r.length>20)d3.select(el).append('p').attr('class','vg-mut').text(`還有 ${r.length-20} 項，請輸入更完整的名稱`)});
+const val=(sel,src,field,where,text,cls)=>sel.append('span').attr('class',cls||null).attr('data-source',src).attr('data-field',field).attr('data-where',where).text(text);
+const open=c=>{each('.vg-ld',e=>e.classList.add('open'));dash.setParams({crop:c});dash.draw('trend');dash.draw('volume');each('.vg-back',b=>{if(b.offsetParent)b.scrollIntoView({block:'center'})})};
+
+dash.draw('feed',el=>{const rows=ok('crops'),day=ok('daily');if(!rows||!day||!rows.length)return msg(el,'crops');
+  const c=cur(),hit=rows.filter(r=>r.main);
+  const t=Number(dash.params().alert)||15,by=d3.group(day,d=>d.crop);el.replaceChildren();
+  const b=d3.select(el).selectAll('button').data(hit).join('button').attr('aria-current',d=>d.crop===c.crop?'true':null).attr('class',d=>'vg-card'+(Math.abs(d.dev)>=t?' hot':'')).on('click',(e,d)=>open(d.crop));
+  b.each(function(d){const s=d3.select(this),w='crop='+enc(d.crop);s.append('strong').text(d.crop);
+    const r=s.append('span').attr('class','vg-row');val(r,'crops','price',w,f1(d.price),'vg-big');val(r,'crops','dev',w,pct(d.dev));
+    const p=by.get(d.crop),x=d3.scaleLinear([0,Math.max(1,p.length-1)],[2,196]),y=d3.scaleLinear(d3.extent(p,k=>k.price),[40,4]);
+    const g=s.append('svg').attr('viewBox','0 0 200 44').attr('preserveAspectRatio','none').attr('aria-hidden','true');
+    g.append('path').attr('d',d3.line((k,i)=>x(i),k=>y(k.price))(p)).attr('fill','none').style('stroke',Math.abs(d.dev)>=t?'currentColor':'var(--ac)').attr('stroke-width',2).attr('vector-effect','non-scaling-stroke');
+    const n=s.append('span').attr('class','vg-row vg-mut');n.append('span').text('較前一日');val(n,'crops','chg',w,pct(d.chg));});});
+
+dash.draw('dName',el=>{el.textContent=cur()?.crop??'—'});
+dash.draw('dStats',el=>{const c=cur();if(!c)return msg(el,'crops');el.replaceChildren();const w='crop='+enc(c.crop);
+  for(const [k,l,f,x] of [['price','元/公斤',f1,'xl'],['dev','較 7 日均價',pct],['chg','較前一交易日',pct],['base','7 日均價',f1],['tons','公噸',f1]]){const d=d3.select(el).append('div');d.append('b').attr('class',x||null).attr('data-source','crops').attr('data-field',k).attr('data-where',w).text(f(c[k]));d.append('span').attr('class','vg-mut').text(l);}
+  if(c.date!==ok('summary')?.[0]?.date)d3.select(el).append('p').attr('class','vg-mut').text(`最後一次交易是 ${c.date}`)});
+
+const chart=(el,h,kind)=>{const c=cur(),all=ok('daily');if(!c||!all)return msg(el,'daily');
+  const p=all.filter(d=>d.crop===c.crop),W=el.clientWidth;if(!W)return;el.replaceChildren();
+  const L=40,R=52,B=24,T=10,bar=kind==='bar',x=d3.scaleBand(p.map(d=>d.date),[L,W-R]).padding(.25),cx=d=>x(d.date)+x.bandwidth()/2;
+  const y=d3.scaleLinear([bar?0:d3.min(p,d=>d.price)*.9,d3.max(p,d=>bar?d.tons:d.price*1.05)],[h-B,T]).nice(bar?2:4);
+  const s=d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${W} ${h}`).attr('role','img').attr('aria-label',`${c.crop}${bar?'每日交易量':'每日均價'}，${p[0].date} 到 ${p[p.length-1].date}`);
+  for(const t of y.ticks(bar?2:4)){s.append('line').attr('x1',L).attr('x2',W-R).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--ln)');s.append('text').attr('x',L-8).attr('y',y(t)+4).attr('text-anchor','end').text(d3.format(',')(t));}
+  const k=Math.ceil(p.length/Math.max(2,Math.floor((W-L-R)/64)));p.forEach((d,i)=>{if((p.length-1-i)%k===0)s.append('text').attr('x',cx(d)).attr('y',h-6).attr('text-anchor','middle').text(md(d.date))});
+  if(bar)s.selectAll('.b').data(p).join('path').attr('d',d=>{const X=x(d.date),w=x.bandwidth(),r=Math.min(3,w/2),Y=y(d.tons);return `M${X},${h-B}V${Y+r}q0,${-r} ${r},${-r}h${w-2*r}q${r},0 ${r},${r}V${h-B}z`}).style('fill','var(--ac)');
+  else{s.append('path').attr('d',d3.line(cx,d=>y(d.price))(p)).attr('fill','none').style('stroke','var(--ac)').attr('stroke-width',2);
+   const n=p[p.length-1];s.append('circle').attr('cx',cx(n)).attr('cy',y(n.price)).attr('r',4).style('fill','var(--ac)');s.append('text').attr('x',cx(n)+10).attr('y',y(n.price)+5).style('fill','var(--ink)').style('font-size','14px').style('font-weight',600).text(f1(n.price));}
+  const v=s.append('line').attr('y1',T).attr('y2',h-B).style('stroke','var(--mut)').style('display','none'),tip=d3.select(el).append('div').attr('class','vg-tip').style('display','none');
+  const off=()=>{v.style('display','none');tip.style('display','none')};
+  s.on('pointermove pointerdown',e=>{const X=d3.pointer(e)[0],d=p[d3.leastIndex(p,d=>Math.abs(cx(d)-X))];if(!d)return;v.style('display',null).attr('x1',cx(d)).attr('x2',cx(d));
+    tip.style('display',null).text(bar?`${md(d.date)}　${f1(d.tons)} 公噸`:`${md(d.date)}　均價 ${f1(d.price)} 元`);const w=tip.node().offsetWidth;tip.style('left',Math.max(0,Math.min(W-w,cx(d)-w/2))+'px')}).on('pointerleave',off);};
+dash.draw('trend',el=>chart(el,280,'line'));
+dash.draw('volume',el=>chart(el,110,'bar'));
+
+
+// ---------- 統計專家
+const poor=el=>{const g=ok('diag'),h=dash.data('history');el.replaceChildren();const p=d3.select(el).append('p').attr('class','vg-mut');if(!g||h.status!=='ok')return p.text(h.status==='error'?'資料載入失敗':'載入中');const d=g[0];
+  p.text(d.weeks<104?`這段期間只有 ${d.weeks} 週資料，至少要 104 週才能分析`:`${d.weeks} 週裡缺了 ${d.missing} 週，缺漏太多，無法可靠分析`)};
+const ready=()=>(ok('decomp')||[]).length>0,ym=s=>s.slice(0,4)+'/'+ +s.slice(5,7),T=s=>new Date(s+'T00:00:00Z');
+dash.draw('xName',el=>{el.textContent=cur()?.crop??'—'});
+dash.draw('xStats',el=>{if(!ready())return poor(el);const g=ok('diag')[0];el.replaceChildren();
+  for(const [k,l,f] of [['weeks','週資料',f0],['missing','週以內插補上',f0],['Ft','趨勢強度',d3.format('.2f')],['Fs','季節強度',d3.format('.2f')],['high','季節高點',v=>v+' 月'],['low','季節低點',v=>v+' 月'],['breaks','個轉折點',f0],['anomalies','個異常週',f0]]){const d=d3.select(el).append('div');d.append('b').attr('data-source','diag').attr('data-field',k).attr('data-row',0).text(f(g[k]));d.append('span').attr('class','vg-mut').text(l)}});
+const frame=(el,h,label)=>{const W=el.clientWidth;if(!W)return null;el.replaceChildren();return {W,s:d3.select(el).append('svg').attr('height',h).attr('viewBox',`0 0 ${W} ${h}`).attr('role','img').attr('aria-label',label),tip:d3.select(el).append('div').attr('class','vg-tip').style('display','none')}};
+const yAxis=(s,y,x0,x1,n,f)=>{for(const t of y.ticks(n)){s.append('line').attr('x1',x0).attr('x2',x1).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--ln)');s.append('text').attr('x',x0-8).attr('y',y(t)+4).attr('text-anchor','end').text(f?f(t):y.tickFormat(n)(t))}};
+const xYears=(s,x,h)=>{const [a,b]=x.domain(),few=(b-a)/864e5<900;for(const t of x.ticks(few?Math.max(2,Math.floor((x.range()[1]-x.range()[0])/80)):d3.utcYear))s.append('text').attr('x',x(t)).attr('y',h-6).attr('text-anchor','middle').text(few?d3.utcFormat('%Y/%-m')(t):d3.utcFormat('%Y')(t))};
+const hover=(F,rows,px,y0,y1,text)=>{const v=F.s.append('line').attr('y1',y0).attr('y2',y1).style('stroke','var(--mut)').style('display','none');
+  F.s.on('pointermove pointerdown',e=>{const X=d3.pointer(e)[0],d=rows[d3.leastIndex(rows,r=>Math.abs(px(r)-X))];if(!d)return;v.style('display',null).attr('x1',px(d)).attr('x2',px(d));F.tip.style('display',null).text(text(d));const w=F.tip.node().offsetWidth;F.tip.style('left',Math.max(0,Math.min(F.W-w,px(d)-w/2))+'px')}).on('pointerleave',()=>{v.style('display','none');F.tip.style('display','none')})};
+const path=(s,d,col,w,dash)=>s.append('path').attr('d',d).attr('fill','none').style('stroke',col).attr('stroke-width',w).attr('stroke-dasharray',dash||null);
+
+dash.draw('xStl',el=>{if(!ready())return poor(el);const r=ok('decomp'),F=frame(el,460,'價格的趨勢、季節與殘差');if(!F)return;const {s,W}=F,L=44,X=W-12,log=dash.params().scale!=='raw';
+  const x=d3.scaleUtc([T(r[0].week),T(r[r.length-1].week)],[L,X]),px=d=>x(T(d.week)),pf=v=>log?d3.format('+.0%')(Math.exp(v)-1):d3.format('+.0f')(v);
+  const y=d3.scaleLinear([0,d3.max(r,d=>Math.max(d.price||0,d.trend))],[250,24]).nice(4);yAxis(s,y,L,X,4);
+  path(s,d3.line(px,d=>y(d.price)).defined(d=>d.price!=null)(r),'var(--mut)',1);path(s,d3.line(px,d=>y(d.trend))(r),'var(--ac)',2.5);
+  for(const g of d3.group(r,d=>d.seg).values())path(s,`M${px(g[0])},${y(g[0].level)}H${px(g[g.length-1])}`,'var(--ink)',1.5,'5 4');
+  s.selectAll('circle').data(r.filter(d=>Math.abs(d.z)>3&&d.price!=null)).join('circle').attr('cx',px).attr('cy',d=>y(d.price)).attr('r',4.5).style('fill','var(--card)').style('stroke','var(--ink)').attr('stroke-width',2);
+  const band=(k,top,name)=>{const m=d3.max(r,d=>Math.abs(d[k])),yy=d3.scaleLinear([-m,m],[top+66,top]);for(const t of [-m*.7,0,m*.7]){s.append('line').attr('x1',L).attr('x2',X).attr('y1',yy(t)).attr('y2',yy(t)).style('stroke','var(--ln)');s.append('text').attr('x',L-6).attr('y',yy(t)+4).attr('text-anchor','end').text(t?pf(t):'0')}
+    s.append('text').attr('x',L).attr('y',top-6).style('fill','var(--ink)').text(name);if(k==='seasonal')path(s,d3.line(px,d=>yy(d[k]))(r),'var(--ac)',1.5);else path(s,r.map(d=>`M${px(d)},${yy(0)}V${yy(d[k])}`).join(''),'var(--ac)',Math.max(1,(X-L)/r.length*.6))};
+  s.append('text').attr('x',L).attr('y',14).style('fill','var(--ink)').text('價格（元/公斤）');band('seasonal',284,'季節'+(log?'（相對趨勢）':'（元）'));band('resid',374,'殘差'+(log?'（相對預期）':'（元）'));xYears(s,x,460);
+  hover(F,r,px,20,442,d=>`${d.week}　${d.price==null?'缺':f1(d.price)} 元，趨勢 ${f1(d.trend)}，季節 ${pf(d.seasonal)}，殘差 ${pf(d.resid)}`)});
+
+const table=(el,src,key,cols,rows,best)=>{el.replaceChildren();const t=d3.select(el).append('table').attr('data-source',src).attr('data-row-key',key);
+  t.append('thead').append('tr').selectAll('th').data(cols).join('th').attr('data-field',c=>c[0]).attr('class',c=>c[3]?'l':null).text(c=>c[1]);
+  const tr=t.append('tbody').selectAll('tr').data(rows).join('tr').attr('class',(d,i)=>best&&!i?'best':null);tr.selectAll('td').data(d=>cols.map(c=>[c,d])).join('td').attr('class',([c])=>c[3]||null).text(([c,d])=>c[2]?c[2](d[c[0]]):d[c[0]])};
+const p3=v=>v==null?'—':v<.001?'< 0.001':d3.format('.3f')(v),n2=d3.format(',.2f');
+dash.draw('xAnom',el=>{if(!ready())return poor(el);const r=ok('decomp').filter(d=>Math.abs(d.z)>3&&d.price!=null).reverse();if(!r.length)return d3.select(el).text('這段期間沒有異常週');table(el,'decomp','week',[['week','週一日期'],['price','實際價格',f1],['expected','模型預期',f1],['z','穩健 z 分數',d3.format('+.1f')]],r)});
+dash.draw('xTests',el=>{if(!ready())return poor(el);table(el,'tests','test',[['test','檢定'],['read','判讀',null,'l w'],['p','p 值',p3],['stat','統計量',d3.format('.3f')],['lags','落後期']],ok('tests'))});
+
+const stems=(el,rows,kx,ky,h,label,text)=>{const F=frame(el,h,label);if(!F)return;const {s,W}=F,L=44,X=W-8,x=d3.scaleBand(rows.map(d=>d[kx]),[L,X]).padding(.35),m=Math.max(.2,d3.max(rows,d=>Math.abs(d[ky])),rows[0].band*1.3),lo=Math.min(d3.min(rows,d=>d[ky]),-rows[0].band*1.3),y=d3.scaleLinear([Math.min(lo,-m*.15),m],[h-26,10]).nice(4),px=d=>x(d[kx])+x.bandwidth()/2;
+  yAxis(s,y,L,X,4,d3.format('.1f'));path(s,rows.map(d=>`M${px(d)},${y(0)}V${y(d[ky])}`).join(''),'var(--ac)',Math.max(1.5,Math.min(10,x.bandwidth())));for(const b of [1,-1])path(s,`M${L},${y(b*rows[0].band)}H${X}`,'var(--ink)',1,'4 4');path(s,`M${L},${y(0)}H${X}`,'var(--mut)',1);
+  const st=Math.max(1,Math.ceil(rows.length/((X-L)/34))),step=[1,2,3,4,6,13,26].find(k=>k>=st)||26;rows.forEach(d=>{if(d[kx]%step===0)s.append('text').attr('x',px(d)).attr('y',h-6).attr('text-anchor','middle').text(d[kx])});hover(F,rows,px,10,h-26,text)};
+const n3=d3.format('.3f');
+dash.draw('xAcf',el=>ready()?stems(el,ok('corr'),'lag','acf',200,'自相關函數',d=>`落後 ${d.lag} 週　${n3(d.acf)}`):poor(el));
+dash.draw('xPacf',el=>ready()?stems(el,ok('corr'),'lag','pacf',200,'偏自相關函數',d=>`落後 ${d.lag} 週　${n3(d.pacf)}`):poor(el));
+
+dash.draw('xModel',el=>{if(!ready())return poor(el);const g=ok('fitinfo')[0],w=(k,f)=>d3.select(el).append('span').attr('data-source','fitinfo').attr('data-field',k).attr('data-row',0).text(f(g[k])),t=v=>el.append(v);el.replaceChildren();
+  w('week',v=>v);t(' 那週預測每公斤 ');w('mean',f1);t(' 元，80% 區間 ');w('lo80',f1);t(' 到 ');w('hi80',f1);t(' 元。');if(g.label){t('模型設定 ');w('label',v=>v);t('。')}if(g.lb!=null){t('殘差 Ljung–Box p 值 ');w('lb',p3);t(g.lb<.05?'，殘差仍有自相關，區間可能偏窄。':'，殘差看不出自相關。')}});
+dash.draw('xFc',el=>{if(!ready())return poor(el);const f=ok('forecast'),a=ok('series').slice(-104),F=frame(el,300,'價格預測與區間');if(!F)return;const {s,W}=F,L=44,X=W-48,n=a[a.length-1],h0={week:n.week,mean:n.price??f[0].mean};for(const k of ['lo80','hi80','lo95','hi95'])h0[k]=h0.mean;const all=[h0,...f];
+  const x=d3.scaleUtc([T(a[0].week),T(f[f.length-1].week)],[L,X]),px=d=>x(T(d.week)),top=Math.min(d3.max(f,d=>d.hi95),d3.max(a,d=>d.price)*2.2),y=d3.scaleLinear([0,Math.max(top,d3.max(a,d=>d.price))],[274,10]).nice(4).clamp(true);yAxis(s,y,L,X,4);
+  for(const [l,h,o] of [['lo95','hi95',.14],['lo80','hi80',.2]])s.append('path').attr('d',d3.area(px,d=>y(d[l]),d=>y(d[h]))(all)).style('fill','var(--ac)').attr('opacity',o);
+  path(s,d3.line(px,d=>y(d.price)).defined(d=>d.price!=null)(a),'var(--mut)',1.5);path(s,d3.line(px,d=>y(d.mean))(all),'var(--ac)',2.5);
+  const e=f[f.length-1];s.append('text').attr('x',px(e)+8).attr('y',y(e.mean)+5).style('fill','var(--ink)').style('font-size','14px').style('font-weight',600).text(f1(e.mean));xYears(s,x,300);
+  hover(F,[...a,...f],px,10,274,d=>d.mean==null?`${d.week}　實際 ${d.price==null?'缺':f1(d.price)} 元`:`${d.week}　預測 ${f1(d.mean)} 元，80% 區間 ${f1(d.lo80)} 到 ${f1(d.hi80)}`)});
+dash.draw('xFcT',el=>{if(!ready())return poor(el);table(el,'forecast','week',[['week','週一日期'],['mean','預測',f1],['lo80','80% 下限',f1],['hi80','80% 上限',f1],['lo95','95% 下限',f1],['hi95','95% 上限',f1]],ok('forecast'))});
+const btKey=()=>{const p=dash.params();return [cur()?.crop,p.span,p.scale,p.h].join('|')};
+dash.draw('xBt',el=>{if(!ready())return poor(el);const r=ok('backtest')||[],say=t=>{el.replaceChildren();d3.select(el).append('p').attr('class','vg-mut').text(t)};
+  if(busy)return say('計算中，手機約需幾秒');if(dash.params().bt!==btKey())return say('按下按鈕後，六種模型會用這個品項實際比一次');if(!r.length)return say('回測至少需要 164 週資料，請把期間拉長');
+  table(el,'backtest','model',[['model','模型，由準到不準'],['mase','MASE',n2],['mape','平均誤差 %',f1],['mae','平均誤差（元）',f1],['coverage','80% 區間涵蓋率 %',f0]],r,true)});
+
+dash.draw('xOther',el=>{const c=(ok('crops')||[]).filter(r=>r.main||r.crop===dash.params().other).sort((a,b)=>b.total-a.total),v=dash.params().other||'';d3.select(el).selectAll('option').data([{crop:'',t:'這個品項的交易量'},...c]).join('option').attr('value',d=>d.crop).text(d=>d.t||d.crop+' 均價');el.value=v});
+dash.draw('xCcfRead',el=>{if(!ready())return poor(el);const r=ok('cross');if(!r.length||dash.params().other===cur()?.crop){el.textContent='請選另一個資料足夠的品項';return}const m=r.reduce((a,d)=>Math.abs(d.r)>Math.abs(a.r)?d:a);el.replaceChildren();
+  if(Math.abs(m.r)<=m.band){el.textContent='前後 12 週內都沒有超過界限的關係。';return}const o=dash.params().other||'交易量',w='lag='+enc(m.lag);
+  el.append((m.lag?`${o}${m.lag>0?'領先':'落後'} ${Math.abs(m.lag)} 週時相關最強`:`跟${o}在同一週的相關最強`)+'，係數 ');d3.select(el).append('span').attr('data-source','cross').attr('data-field','r').attr('data-where',w).text(d3.format('.2f')(m.r));el.append(m.r<0?'，方向相反。':'，方向相同。')});
+dash.draw('xCcf',el=>{if(!ready())return poor(el);const r=ok('cross');if(!r.length||dash.params().other===cur()?.crop)return el.replaceChildren();stems(el,r,'lag','r',220,'交叉相關',d=>`${d.lag>0?'比較對象領先 '+d.lag+' 週':d.lag<0?'比較對象落後 '+-d.lag+' 週':'同一週'}　${n3(d.r)}`)});
+
+each('#alert',s=>s.addEventListener('change',()=>dash.setParams({alert:s.value})));
+each('select[data-param]',s=>s.addEventListener('change',()=>dash.setParams({[s.dataset.param]:s.value})));
+const hitBtns=()=>[...document.querySelectorAll('.vg-hit')];
+each('#q',i=>{i.addEventListener('input',()=>{q=i.value;dash.draw('hits')});i.addEventListener('focus',()=>{q=i.value;dash.draw('hits')});
+  i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();const r=find();if(r[0])pick(r[0].crop)}});});
+each('#search',b=>b.addEventListener('keydown',e=>{const h=hitBtns(),k=h.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();h[Math.min(k+1,h.length-1)]?.focus()}else if(e.key==='ArrowUp'&&k>=0){e.preventDefault();k?h[k-1].focus():each('#q',i=>i.focus())}else if(e.key==='Escape'){q='';each('#q',i=>i.value='');dash.draw('hits')}}));
+each('.vg',v=>v.addEventListener('pointerdown',e=>{if(q&&!e.target.closest('#search')){q='';dash.draw('hits')}}));
+const go=v=>{dash.setParams({view:v});each('.vg-bar',b=>b.scrollIntoView({block:'start'}))};
+each('.vg-tabs button',b=>b.addEventListener('click',()=>go(b.dataset.view)));
+each('.vg-toexpert',b=>b.addEventListener('click',()=>dash.setParams({view:'expert',crop:cur().crop})||each('.vg-bar',x=>x.scrollIntoView({block:'start'}))));
+each('#run-bt',b=>b.addEventListener('click',()=>{busy=true;b.disabled=true;dash.draw('xBt');setTimeout(()=>{busy=false;dash.setParams({bt:btKey()});b.disabled=false;dash.draw('xBt')},60)}));
+each('#back',b=>b.addEventListener('click',()=>{each('.vg-ld',e=>e.classList.remove('open'));each('.vg-card[aria-current]',e=>e.scrollIntoView({block:'center'}))}));
+dash.onData(()=>{each('.vg',e=>e.style.setProperty('--ac',dash.colors[0]));const p=dash.params(),v=p.view||'price';each('#alert',s=>{s.value=p.alert||'15'});
+  each('select[data-param]:not([data-draw])',s=>{if(p[s.dataset.param])s.value=p[s.dataset.param]});
+  each('.vg-view',e=>{const h=e.dataset.view!==v;if(e.hidden!==h)e.hidden=h});each('.vg-tabs button',b=>b.setAttribute('aria-pressed',String(b.dataset.view===v)));
+  if(v==='expert'){const no=!!ok('diag')&&!ready();each('#expert>article',e=>{if(e.hidden!==no)e.hidden=no})}});
+}
+</script>

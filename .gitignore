@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+.venv/
+research/weather/era.npz
+research/weather/*.pq
+research/weather/[dr]-*.json
+research/weather/stats.cjs

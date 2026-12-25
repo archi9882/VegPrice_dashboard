@@ -1,0 +1,36 @@
+{
+ "corners": "16px",
+ "dark": {
+  "border": "#3b3b3b",
+  "card": "#1a1a1a",
+  "charts": [
+   "#f3f3f3"
+  ],
+  "ground": "#0e0e0e",
+  "muted": "#ababab",
+  "text": "#f3f3f3"
+ },
+ "fonts": {
+  "display": "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif",
+  "text": "Roboto, 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif"
+ },
+ "light": {
+  "border": "#d6d6d6",
+  "card": "#f5f5f5",
+  "charts": [
+   "#111111"
+  ],
+  "ground": "#ffffff",
+  "muted": "#5c5c5c",
+  "text": "#111111"
+ },
+ "sizes": {
+  "body": "15px",
+  "caption": "13px",
+  "heading": "16px",
+  "title": "28px"
+ },
+ "system": {
+  "name": "黑白"
+ }
+}
