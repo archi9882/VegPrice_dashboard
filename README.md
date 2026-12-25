@@ -39,18 +39,26 @@ python3 scripts/check_stats.py data/history.json
 | `scripts/` | 更新資料、離線預覽、畫面檢查、統計核對 |
 | `research/weather/` | 颱風、降雨、節慶對預測有沒有幫助的實驗 |
 
-## 線上面板怎麼更新
+## 和線上面板同步
 
-線上面板是 Claude 裡用「Data」類型做的頁面，名稱是「全台菜價監控」。**這個 repo 不會自動同步到線上面板**，推上來之後要請 Claude 更新，對應如下：
+線上面板是 Claude 裡用「Data」類型做的頁面，名稱是「全台菜價監控」。Claude 每天 7:12 和 19:12（台灣時間）檢查一次，雙向同步：
+
+- **行情寫回 repo**：來源有新行情時，更新線上面板，並提交到 `main`。這類提交只改 `data/national.json` 和 `data/history.json`。
+- **程式更新到線上**：`main` 的 `panel/` 有改動時，先跑 `npm run check`，通過才發布。`scripts/build.py` 的改動會用在下一次產生的行情。
+
+以下情況會停下來通知，不會覆蓋任何一邊：線上面板有 repo 沒有的改動、`data/` 被手動改過、檢查沒通過、推送時發生衝突。
+
+- 開發請以 repo 為準。開工前先 `git pull`，因為 `main` 會有自動提交的行情。
+- 還沒完成的改動請放在別的分支，合併到 `main` 才會上線。
+- `panel/look.json` 不會同步，因為配色可以直接在線上面板換。
+
+同步時的對應：
 
 | repo | 線上面板的文件 |
 |---|---|
-| `panel/index.html`、`panel/stats.js` | `files/index.html`、`files/stats.js`，格式為 `{"text": 檔案內容}` |
+| `panel/` 裡的 html、js、css | `files/<檔名>`，格式為 `{"text": 檔案內容}` |
 | `panel/params.json` | `dash/params` |
-| `panel/look.json` | `dash/look`，在面板上換過顏色的話不要覆蓋 |
 | `data/*.json` | 上傳成附件後，更新 `datasets/national`、`datasets/history` 的網址 |
-
-線上資料由 Claude 每天早上 7:12（台灣時間）的排程更新，排程不會回寫這個 repo，所以 `data/` 需要時請自己執行 `npm run update`。
 
 `panel/index.html` 裡的 `dash` 是 Data 頁面提供的介面。離線預覽用 `scripts/preview.mjs` 裡的精簡替身代替，換色和資料來源側欄只有線上才有。
 
